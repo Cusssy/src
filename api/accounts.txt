@@ -1,1 +1,9 @@
-ReplyGPT, LmaoGPT, DrawThisTweet, RoflGPTBot, RoastHimJim, trulyGPT, LameGPT, TruthGPTBot  BurnGPT
+ReplyGPT
+LmaoGPT
+DrawThisTweet
+RoflGPTBot
+RoastHimJim
+trulyGPT
+LameGPT
+TruthGPTBot
+BurnGPT
