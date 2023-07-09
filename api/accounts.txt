@@ -6,4 +6,6 @@ RoastHimJim,
 trulyGPT,
 LameGPT,
 TruthGPTBot,
-BurnGPT
+BurnGPT,
+McPepes_AI,
+PraiseHimJim
