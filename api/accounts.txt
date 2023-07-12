@@ -8,4 +8,5 @@ LameGPT,
 TruthGPTBot,
 BurnGPT,
 McPepes_AI,
-PraiseHimJim
+PraiseHimJim,
+ExplainThisBean
