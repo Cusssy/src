@@ -9,4 +9,5 @@ TruthGPTBot,
 BurnGPT,
 McPepes_AI,
 PraiseHimJim,
-ExplainThisBean
+ExplainThisBean,
+MrShelbySays
