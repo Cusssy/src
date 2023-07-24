@@ -28,9 +28,9 @@
      });
    });
       var pelotas = [];
-      var maxWidth = window.innerWidth - 50;
-      var maxHeight = window.innerHeight - 50;
-      var numPelotas = 500; // Número de pelotas
+      var maxWidth = window.innerWidth - 200;
+      var maxHeight = window.innerHeight - 200;
+      var numPelotas = 9; // Número de pelotas
       var speed = 10; // Velocidad constante en píxeles por cuadro
   
       // Función para crear una nueva pelota
@@ -62,11 +62,19 @@
           // Verificar colisiones con los bordes horizontales
           if (currentLeft + pelota.dx >= maxWidth || currentLeft + pelota.dx <= 0) {
             pelota.dx *= -1; // Invertir dirección horizontalmente
+            var audio = new Audio("mp3/skeleton.mp3");
+            audio.addEventListener("loadeddata", function() {
+              audio.play();
+            });
           }
   
           // Verificar colisiones con los bordes verticales
           if (currentTop + pelota.dy >= maxHeight || currentTop + pelota.dy <= 0) {
             pelota.dy *= -1; // Invertir dirección verticalmente
+            var audio = new Audio("mp3/skeleton.mp3");
+            audio.addEventListener("loadeddata", function() {
+              audio.play();
+            });
           }
   
           // Actualizar la posición de la pelota
