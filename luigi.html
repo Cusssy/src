@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pelotas con PNGs y Velocidad Constante skull chula buscar google</title>
+  <style>
+    body {
+      overflow: hidden;
+      margin: 0;
+      background-color: black;
+    }
+    .mario {
+      position: absolute;
+      width: 100px;
+      height: 115px;
+      background-image: url('img/mario.png');
+      background-size: cover;
+      z-index: 3;
+    }
+    .luigi {
+      position: absolute;
+      width: 100px;
+      height: 130px;
+      background-image: url('img/luigi.png');
+      background-size: cover;
+      z-index: 0;
+    }
+    .yoshi {
+      position: absolute;
+      width: 100px;
+      height: 140px;
+      background-image: url('img/yoshi.png');
+      background-size: cover;
+      z-index: 2;
+    }
+    .wario {
+      position: absolute;
+      width: 100px;
+      height: 110px;
+      background-image: url('img/wario.png');
+      background-size: cover;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    var pelotas = [];
+    var maxWidth = window.innerWidth - 100;
+    var maxHeight = window.innerHeight - 100;
+    var numPelotas = 15; // Número de pelotas
+    var speed = 5; // Velocidad constante en píxeles por cuadro
+
+    // Función para crear una nueva pelota
+    function mario() {
+      var pelota = document.createElement('div');
+      pelota.className = 'mario';
+      document.body.appendChild(pelota);
+
+      // Posicionar la pelota en el centro de la página
+      pelota.style.left = Math.random() * maxWidth + 'px';
+      pelota.style.top = Math.random() * maxHeight + 'px';
+
+      // Asignar la velocidad constante en todas las direcciones
+      var angle = Math.random() * Math.PI * 2;
+      pelota.dx = Math.cos(angle) * speed;
+      pelota.dy = Math.sin(angle) * speed;
+
+      // Agregar la pelota al arreglo
+      pelotas.push(pelota);
+    }
+    
+
+    function luigi() {
+      var pelota = document.createElement('div');
+      pelota.className = 'luigi';
+      document.body.appendChild(pelota);
+
+      // Posicionar la pelota en el centro de la página
+      pelota.style.left = Math.random() * maxWidth + 'px';
+      pelota.style.top = Math.random() * maxHeight + 'px';
+
+      // Asignar la velocidad constante en todas las direcciones
+      var angle = Math.random() * Math.PI * 2;
+      pelota.dx = Math.cos(angle) * speed;
+      pelota.dy = Math.sin(angle) * speed;
+
+      // Agregar la pelota al arreglo
+      pelotas.push(pelota);
+    }
+    function yoshi() {
+      var pelota = document.createElement('div');
+      pelota.className = 'yoshi';
+      document.body.appendChild(pelota);
+
+      // Posicionar la pelota en el centro de la página
+      pelota.style.left = Math.random() * maxWidth + 'px';
+      pelota.style.top = Math.random() * maxHeight + 'px';
+
+      // Asignar la velocidad constante en todas las direcciones
+      var angle = Math.random() * Math.PI * 2;
+      pelota.dx = Math.cos(angle) * speed;
+      pelota.dy = Math.sin(angle) * speed;
+
+      // Agregar la pelota al arreglo
+      pelotas.push(pelota);
+    }
+    function wario() {
+      var pelota = document.createElement('div');
+      pelota.className = 'wario';
+      document.body.appendChild(pelota);
+
+      // Posicionar la pelota en el centro de la página
+      pelota.style.left = Math.random() * maxWidth + 'px';
+      pelota.style.top = Math.random() * maxHeight + 'px';
+
+      // Asignar la velocidad constante en todas las direcciones
+      var angle = Math.random() * Math.PI * 2;
+      pelota.dx = Math.cos(angle) * speed;
+      pelota.dy = Math.sin(angle) * speed;
+
+      // Agregar la pelota al arreglo
+      pelotas.push(pelota);
+    }
+
+    // Función para mover las pelotas
+    function movePelotas() {
+      for (var i = 0; i < pelotas.length; i++) {
+        var pelota = pelotas[i];
+        var currentLeft = parseFloat(pelota.style.left) || (maxWidth / 2);
+        var currentTop = parseFloat(pelota.style.top) || (maxHeight / 2);
+
+        // Verificar colisiones con los bordes horizontales
+        if (currentLeft + pelota.dx >= maxWidth || currentLeft + pelota.dx <= 0) {
+          pelota.dx *= -1; // Invertir dirección horizontalmente
+        }
+
+        // Verificar colisiones con los bordes verticales
+        if (currentTop + pelota.dy >= maxHeight || currentTop + pelota.dy <= 0) {
+          pelota.dy *= -1; // Invertir dirección verticalmente
+        }
+
+        // Actualizar la posición de la pelota
+        pelota.style.left = currentLeft + pelota.dx + 'px';
+        pelota.style.top = currentTop + pelota.dy + 'px';
+      }
+
+      // Repetir el movimiento a una tasa de actualización de 60fps
+      requestAnimationFrame(movePelotas);
+    }
+
+    // Crear múltiples pelotas
+    for (var i = 0; i < numPelotas; i++) {
+      mario();
+      yoshi();
+      wario();
+    }
+    luigi();
+
+    // Iniciar el movimiento de las pelotas
+    movePelotas();
+  </script>
+</body>
+</html>
