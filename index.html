@@ -1,21 +1,208 @@
 
-<style>
-    .footer {
-        position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  text-align: center;
-}
-</style>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>File Browser - Cusssy</title>
+    <style>
+        .footer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            text-align: center;
+        }
+        .folder {
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .folder-content {
+            margin-left: 20px;
+            display: none;
+        }
+        .folder-content.open {
+            display: block;
+        }
+        .file {
+            margin: 2px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .copy-btn {
+            padding: 2px 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .content {
+            margin-bottom: 60px;
+        }
+    </style>
 </head>
 <body>
     <div class="content">
         <h1>Que miras curiosin? anda tira pa' allá</h1>
-</div>
-<ul id="files" class="view-tiles"></ul>
-<div class="footer">
-    <p style="text-align: center;">Copyright © 2030 - Cusssy</p>
-</div>
+        <h2>File Browser</h2>
+        <div id="file-browser"></div>
+    </div>
+    <ul id="files" class="view-tiles"></ul>
+    <div class="footer">
+        <p style="text-align: center;">Copyright © 2030 - Cusssy</p>
+    </div>
+
+    <script>
+        const BASE_URL = 'https://src.cusssy.com';
+        
+        // All files in the repository organized by folders
+        const files = {
+            'root': [
+                'index.html',
+                'luigi.html', 
+                'skull.html',
+                'CNAME',
+                '.gitignore'
+            ],
+            'api': [
+                'accounts.txt'
+            ],
+            'files': [
+                'AntiGPT Twitter Bots.crx',
+                'AntiGPT Twitter Bots.zip'
+            ],
+            'ico': [
+                'antigpt.ico',
+                'cusssy.ico',
+                'cusssy16.ico',
+                'wordfinder.ico',
+                'wordfinder.svg',
+                'wordify.ico'
+            ],
+            'img': [
+                'AntiGPTBanner.png',
+                'WordFinderBanner.png',
+                'WordifyBanner.png',
+                'antigpt128.png',
+                'antigpt16.png',
+                'antigpt48.png',
+                'bg-cibergun.webp',
+                'cusssy.jpg',
+                'dark-mode.png',
+                'fire.png',
+                'luigi.png',
+                'mario.png',
+                'profile_cibergun.webp',
+                'skull.png',
+                'wallpaper.jpeg',
+                'wario.png',
+                'wordfinder.png',
+                'yoshi.png'
+            ],
+            'mc': [
+                'background.png',
+                'helloworld.html',
+                'old.background.png',
+                'old.title.png',
+                'splashes.txt',
+                'title.png',
+                'xp.mp3',
+                'xp.ogg'
+            ],
+            'mp3': [
+                'minecraft-1.mp3',
+                'skeleton.mp3'
+            ],
+            'scripts': [
+                'cookies.js'
+            ],
+            'svg': [
+                'background.svg',
+                'discord.svg',
+                'facebook.svg',
+                'github-mark.svg',
+                'github.svg',
+                'instagram.svg',
+                'kick.svg',
+                'link.svg',
+                'tiktok.svg',
+                'twitch.svg',
+                'twitter.svg',
+                'youtube.svg'
+            ]
+        };
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('URL copied to clipboard: ' + text);
+            });
+        }
+
+        function toggleFolder(folderId) {
+            const folderContent = document.getElementById(folderId);
+            folderContent.classList.toggle('open');
+        }
+
+        function createFileBrowser() {
+            const container = document.getElementById('file-browser');
+            
+            Object.keys(files).forEach(folder => {
+                const folderDiv = document.createElement('div');
+                
+                if (folder === 'root') {
+                    // Handle root files directly
+                    files[folder].forEach(file => {
+                        const fileDiv = document.createElement('div');
+                        fileDiv.className = 'file';
+                        
+                        const fileName = document.createElement('span');
+                        fileName.textContent = file;
+                        
+                        const copyBtn = document.createElement('button');
+                        copyBtn.textContent = 'Copy URL';
+                        copyBtn.className = 'copy-btn';
+                        copyBtn.onclick = () => copyToClipboard(`${BASE_URL}/${file}`);
+                        
+                        fileDiv.appendChild(fileName);
+                        fileDiv.appendChild(copyBtn);
+                        container.appendChild(fileDiv);
+                    });
+                } else {
+                    // Handle folders
+                    const folderHeader = document.createElement('div');
+                    folderHeader.className = 'folder';
+                    folderHeader.textContent = `📁 ${folder}/`;
+                    folderHeader.onclick = () => toggleFolder(`folder-${folder}`);
+                    
+                    const folderContent = document.createElement('div');
+                    folderContent.className = 'folder-content';
+                    folderContent.id = `folder-${folder}`;
+                    
+                    files[folder].forEach(file => {
+                        const fileDiv = document.createElement('div');
+                        fileDiv.className = 'file';
+                        
+                        const fileName = document.createElement('span');
+                        fileName.textContent = file;
+                        
+                        const copyBtn = document.createElement('button');
+                        copyBtn.textContent = 'Copy URL';
+                        copyBtn.className = 'copy-btn';
+                        copyBtn.onclick = () => copyToClipboard(`${BASE_URL}/${folder}/${file}`);
+                        
+                        fileDiv.appendChild(fileName);
+                        fileDiv.appendChild(copyBtn);
+                        folderContent.appendChild(fileDiv);
+                    });
+                    
+                    folderDiv.appendChild(folderHeader);
+                    folderDiv.appendChild(folderContent);
+                    container.appendChild(folderDiv);
+                }
+            });
+        }
+
+        // Initialize the file browser when the page loads
+        document.addEventListener('DOMContentLoaded', createFileBrowser);
+    </script>
 </body>
 </html>
